@@ -20,12 +20,12 @@ use App\Models\Isi;
 use App\Models\Cover;
 use App\Models\PlatePrint;
 use App\Models\PlatePrintItem;
-use Gate;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Yajra\DataTables\Facades\DataTables;
-use DB;
-use Alert;
+use Illuminate\Support\Facades\DB;
+use RealRashid\SweetAlert\Facades\Alert;
 use Carbon\Carbon;
 use App\Services\EstimationService;
 use App\Services\StockService;
@@ -166,7 +166,7 @@ class CetakController extends Controller
             'plates' => 'required|array',
             'plates.*' => 'nullable',
             'plate_quantities' => 'required|array',
-            'plate_quantities.*' => 'numeric|min:1',
+            'plate_quantities.*' => 'numeric|min:0',
         ]);
 
         $date = $validatedData['date'];

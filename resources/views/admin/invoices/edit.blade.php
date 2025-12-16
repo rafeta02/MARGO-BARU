@@ -67,10 +67,20 @@
                             <div class="col-4 align-self-center">
                                 <h6 class="text-sm product-name mb-1">({{ $product->book_type }}) {{ $product->short_name }}</h6>
                                 <p class="mb-0 text-sm">
-                                    Code : <strong>{{ $product->code }}</strong>
+                                    Code : <strong>{{ $product->code }}</strong> 
+                                    @if($product->semester_id < $invoice->semester_id)
+                                        <span class="badge badge-info">Buku Lama</span>
+                                    @endif
                                 </p>
                                 <p class="mb-0 text-sm">
-                                    Jenjang - Kurikulum : <strong>{{ $product->jenjang->name }} - {{ $product->book->cover->name }} - {{ $product->book->kurikulum->name }}</strong>
+                                    Jenjang - Kurikulum :
+                                    <strong @if(!$product->book) class="text-danger" @endif>
+                                        {{ $product->jenjang->name }}
+                                        -
+                                        {{ optional($product->book)->cover->name ?? $product->cover->name }}
+                                        -
+                                        {{ optional($product->book)->kurikulum->name ?? $product->kurikulum->name}}
+                                    </strong>
                                 </p>
                             </div>
                             <input type="hidden" name="invoice_items[]" value="{{ $item->id }}">

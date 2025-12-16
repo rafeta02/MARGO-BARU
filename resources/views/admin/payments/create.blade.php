@@ -87,6 +87,16 @@
                         <span class="help-block">{{ trans('cruds.payment.fields.semester_helper') }}</span>
                     </div>
                 </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="required" for="pay_previous">{{ trans('cruds.payment.fields.pay_previous') }}</label>
+                        <select class="form-control select2" name="pay_previous" id="pay_previous" required>
+                                <option value="1">Ya</option>
+                                <option value="0">Tidak</option>
+                        </select>
+                        <span class="help-block">{{ trans('cruds.payment.fields.pay_previous_helper') }}</span>
+                    </div>
+                </div>
                 <div class="col-12">
                     <div id="tagihan">
                     </div>
@@ -274,7 +284,7 @@ $(document).ready(function() {
                     response.bills.forEach(bill => {
                         var formHtml = `
                             <div class="detail-tagihan mt-3 mb-4">
-                                <p class="mb-0 font-weight-bold">Detail Tagihan ${bill.semester.name}</p>
+                                <p class="mb-0 font-weight-bold">Detail Tagihan ${bill.semester_name}</p>
                                 <div class="row">
                                     <div class="col-auto" style="min-width: 160px">
                                         <p class="mb-0">
@@ -295,7 +305,7 @@ $(document).ready(function() {
                                         <p class="mb-0">
                                             <small class="font-weight-bold">Total Pembayaran</small>
                                             <br />
-                                            <span class="tagihan-saldo">${convertToRupiah(parseInt(bill.bayar) + parseInt(bill.potongan))}</span>
+                                            <span class="tagihan-saldo">${convertToRupiah(parseInt(bill.pembayaran))}</span>
                                         </p>
                                     </div>
 
@@ -303,7 +313,7 @@ $(document).ready(function() {
                                         <p class="mb-0">
                                             <small class="font-weight-bold">Sisa Tagihan</small>
                                             <br />
-                                            <span class="tagihan-sisa">${convertToRupiah(parseInt(bill.saldo_akhir))}</span>
+                                            <span class="tagihan-sisa">${convertToRupiah(parseInt(bill.saldo_awal) + parseInt(bill.tagihan) - parseInt(bill.pembayaran))}</span>
                                         </p>
                                     </div>
                                 </div>

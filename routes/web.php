@@ -1,5 +1,8 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
 Route::redirect('/', '/login');
 Route::get('/home', function () {
     if (session('status')) {
@@ -167,6 +170,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'namespace' => 'Admin', 'mi
 
     // Stock Adjustment
     Route::delete('stock-adjustments/destroy', 'StockAdjustmentController@massDestroy')->name('stock-adjustments.massDestroy');
+    Route::post('stock-adjustments/import', 'StockAdjustmentController@import')->name('stock-adjustments.import');
     Route::resource('stock-adjustments', 'StockAdjustmentController');
 
     // Materials
@@ -260,6 +264,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'namespace' => 'Admin', 'mi
     Route::get('bills/billing', 'BillController@billing')->name('bills.billing');
     Route::get('bills/print-billing', 'BillController@cetakBilling')->name('bills.cetakBilling');
     Route::get('bills/export-billing', 'BillController@eksportRekapBilling')->name('bills.eksportRekapBilling');
+    Route::get('bills/export-billing-detail', 'BillController@eksportBillingDetail')->name('bills.eksportBillingDetail');
     Route::get('bills/report-direktur', 'BillController@reportDirektur')->name('bills.reportDirektur');
     Route::get('bills/recalculating', 'BillController@recalculating')->name('bills.recalculating');
     Route::get('bills/salesperson', 'BillController@salespersonIndex')->name('bills.salespersonIndex');
