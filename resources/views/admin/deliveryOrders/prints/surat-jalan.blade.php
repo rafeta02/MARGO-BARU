@@ -186,6 +186,8 @@
 <style type="text/css" media="print">
 @page {
     size: portrait;
+    max-width: 18cm;
+    margin-left: 1mm;
 }
 </style>
 @endpush
